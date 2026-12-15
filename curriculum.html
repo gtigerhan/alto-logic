@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>커리큘럼 - Alto Logic</title>
+<meta name="description" content="AltoMind가 만드는 한국어 논리학 강좌 Alto Logic의 전체 커리큘럼."/>
+<link rel="icon" type="image/png" href="assets/img/alto-icon.png"/>
+<link rel="apple-touch-icon" href="assets/img/alto-icon-180.png"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"/>
+<link rel="stylesheet" href="assets/css/alto.css"/>
+<script>
+  /* Apply the stored theme before first paint to avoid a flash. */
+  (function () {
+    try {
+      var t = localStorage.getItem('alto-theme') || 'system';
+      if (t === 'system') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', t);
+      document.documentElement.classList.add('js');
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body class="site-course">
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+<button class="menu-btn" type="button" data-menu-toggle aria-controls="site-menu" aria-expanded="false" aria-label="메뉴 열기">
+  <svg class="i-open" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  <svg class="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+</button>
+<div class="menu-scrim" data-menu-scrim hidden></div>
+<nav class="menu-panel" id="site-menu" aria-label="강좌 메뉴" hidden>
+  <a class="menu-panel__brand" href="curriculum.html">
+    <img src="assets/img/alto-logo.png" alt="Alto"/>
+    <span class="is-course">Logic</span>
+  </a>
+  <a class="menu-panel__link" href="curriculum.html" aria-current="page">커리큘럼</a>
+  <a class="menu-panel__link" href="chapters/preface.html">학습하기</a>
+  <a class="menu-panel__link" href="prove.html">증명 연습</a>
+  <a class="menu-panel__link" href="about.html">강좌 소개</a>
+  <a class="menu-panel__link" href="settings.html">프로필 &amp; 설정</a>
+  <div class="menu-panel__foot">
+    <a class="menu-cross" href="index.html">
+      <svg viewBox="0 0 24 24"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+      AltoMind
+    </a>
+  </div>
+</nav>
+<main id="main">
+  <section class="section" style="padding-bottom:0">
+    <div class="shell">
+      <div class="section__head reveal">
+        <h1>커리큘럼</h1>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:56px">
+    <div class="shell">
+      <a class="linkrow reveal" href="prove.html" style="border-top:1px solid var(--line);margin-bottom:34px">
+        <span>
+          <strong>증명 연습 — 피치 증명 도구</strong>
+          <span>규칙을 직접 적용해 증명을 쌓고, 틀린 단계는 이유와 함께 즉시 거절됩니다</span>
+        </span>
+        <span class="ch-row__arrow"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+  <section class="part reveal">
+    <h2 class="part__label">시작하기 <span class="part__en">· Getting Started</span></h2>
+    <div class="ch-list">
+      <a class="ch-row" href="chapters/preface.html">
+        <span class="ch-row__n">—</span>
+        <span>
+          <span class="ch-row__t">서문</span>
+          <span class="ch-row__sub">Preface</span>
+        </span>
+        <span class="ch-row__meta">
+          <span class="tag">번역 준비 중</span>
+          <span class="ch-row__arrow"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </span>
+      </a>
+      <a class="ch-row" href="chapters/chapter-01.html">
+        <span class="ch-row__n">01</span>
+        <span>
+          <span class="ch-row__t">서론</span>
+          <span class="ch-row__sub">Introduction</span>
+        </span>
+        <span class="ch-row__meta">
+          <span class="tag">번역 준비 중</span>
+          <span class="ch-row__arrow"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </span>
+      </a>
+    </div>
+  </section>
+
+  <section class="part reveal">
+    <h2 class="part__label">명제 논리 <span class="part__en">· Propositional Logic</span></h2>
+    <div class="ch-list">
+      <a class="ch-row" href="chapters/chapter-02.html">
+        <span class="ch-row__n">02</span>
+        <span>
+          <span class="ch-row__t">명제 논리</span>
+          <span class="ch-row__sub">Propositional Logic</span>
+        </span>
+        <span class="ch-row__meta">
+          <span class="tag">번역 준비 중</span>
+          <span class="ch-row__arrow"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </span>
+      </a>
+      <a class="ch-row" href="chapters/chapter-03.html">
+        <span class="ch-row__n">03</span>
+        <span>
+          <span class="ch-row__t">명제 분석</span>
+          <span class="ch-row__sub">Propositional Analysis</span>
+        </span>
+        <span class="ch-row__meta">
+          <span class="tag">번역 준비 중</span>
+          <span class="ch-row__arrow"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </span>
+      </a>
+      <a class="ch-row" href="chapters/chapter-04.html">
+        <span class="ch-row__n">04</span>
+        <span>
+          <span class="ch-row__t">직접 증명</span>
+          <span class="ch-row__sub">Direct Proofs</span>
+        </span>
+        <span class="ch-row__meta">
+          <span class="tag">번역 준비 중</span>
+          <span class="ch-row__arrow"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </span>
+      </a>
+      <a class="ch-row" href="chapters/chapter-05.html">
+        <span class="ch-row__n">05</span>
+        <span>
+          <span class="ch-row__t">자연 연역</span>
+          <span class="ch-row__sub">Natural Deduction</span>
+        </span>
+        <span class="ch-row__meta">
+          <span class="tag">번역 준비 중</span>
+          <span class="ch-row__arrow"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </span>
+      </a>
+      <a class="ch-row" href="chapters/chapter-06.html">
+        <span class="ch-row__n">06</span>
+        <span>
+          <span class="ch-row__t">분해 증명</span>
+          <span class="ch-row__sub">Resolution Proofs</span>
+        </span>
+        <span class="ch-row__meta">
+          <span class="tag">번역 준비 중</span>
+          <span class="ch-row__arrow"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </span>
+      </a>
+    </div>
+  </section>
+
+  <section class="part reveal">
+    <h2 class="part__label">관계 논리 <span class="part__en">· Relational Logic</span></h2>
+    <div class="ch-list">
+      <a class="ch-row" href="chapters/chapter-07.html">
+        <span class="ch-row__n">07</span>
+        <span>
+          <span class="ch-row__t">관계 논리</span>
+          <span class="ch-row__sub">Relational Logic</span>
+        </span>
+        <span class="ch-row__meta">
+          <span class="tag">번역 준비 중</span>
+          <span class="ch-row__arrow"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </span>
+      </a>
+      <a class="ch-row" href="chapters/chapter-08.html">
+        <span class="ch-row__n">08</span>
+        <span>
+          <span class="ch-row__t">관계 분석</span>
+          <span class="ch-row__sub">Relational Analysis</span>
+        </span>
+        <span class="ch-row__meta">
+          <span class="tag">번역 준비 중</span>
+          <span class="ch-row__arrow"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </span>
+      </a>
+      <a class="ch-row" href="chapters/chapter-09.html">
+        <span class="ch-row__n">09</span>
+        <span>
+          <span class="ch-row__t">모델 검사</span>
+          <span class="ch-row__sub">Model Checking</span>
+        </span>
+        <span class="ch-row__meta">
+          <span class="tag">번역 준비 중</span>
+          <span class="ch-row__arrow"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </span>
+      </a>
+      <a class="ch-row" href="chapters/chapter-10.html">
+        <span class="ch-row__n">10</span>
+        <span>
+          <span class="ch-row__t">피치 증명</span>
+          <span class="ch-row__sub">Fitch Proofs</span>
+        </span>
+        <span class="ch-row__meta">
+          <span class="tag">번역 준비 중</span>
+          <span class="ch-row__arrow"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </span>
+      </a>
+    </div>
+  </section>
+
+  <section class="part reveal">
+    <h2 class="part__label">항 논리 <span class="part__en">· Term Logic</span></h2>
+    <div class="ch-list">
+      <a class="ch-row" href="chapters/chapter-11.html">
+        <span class="ch-row__n">11</span>
+        <span>
+          <span class="ch-row__t">항 논리</span>
+          <span class="ch-row__sub">Term Logic</span>
+        </span>
+        <span class="ch-row__meta">
+          <span class="tag">번역 준비 중</span>
+          <span class="ch-row__arrow"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </span>
+      </a>
+      <a class="ch-row" href="chapters/chapter-12.html">
+        <span class="ch-row__n">12</span>
+        <span>
+          <span class="ch-row__t">피치 증명</span>
+          <span class="ch-row__sub">Fitch Proofs</span>
+        </span>
+        <span class="ch-row__meta">
+          <span class="tag">번역 준비 중</span>
+          <span class="ch-row__arrow"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </span>
+      </a>
+      <a class="ch-row" href="chapters/chapter-13.html">
+        <span class="ch-row__n">13</span>
+        <span>
+          <span class="ch-row__t">귀납법</span>
+          <span class="ch-row__sub">Induction</span>
+        </span>
+        <span class="ch-row__meta">
+          <span class="tag">번역 준비 중</span>
+          <span class="ch-row__arrow"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </span>
+      </a>
+      <a class="ch-row" href="chapters/chapter-14.html">
+        <span class="ch-row__n">14</span>
+        <span>
+          <span class="ch-row__t">분해 원리</span>
+          <span class="ch-row__sub">Resolution</span>
+        </span>
+        <span class="ch-row__meta">
+          <span class="tag">번역 준비 중</span>
+          <span class="ch-row__arrow"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </span>
+      </a>
+    </div>
+  </section>
+
+  <section class="part reveal">
+    <h2 class="part__label">심화와 마무리 <span class="part__en">· Beyond</span></h2>
+    <div class="ch-list">
+      <a class="ch-row" href="chapters/chapter-15.html">
+        <span class="ch-row__n">15</span>
+        <span>
+          <span class="ch-row__t">동일성</span>
+          <span class="ch-row__sub">Equality</span>
+        </span>
+        <span class="ch-row__meta">
+          <span class="tag">번역 준비 중</span>
+          <span class="ch-row__arrow"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </span>
+      </a>
+      <a class="ch-row" href="chapters/chapter-16.html">
+        <span class="ch-row__n">16</span>
+        <span>
+          <span class="ch-row__t">1차 논리</span>
+          <span class="ch-row__sub">First-Order Logic</span>
+        </span>
+        <span class="ch-row__meta">
+          <span class="tag">번역 준비 중</span>
+          <span class="ch-row__arrow"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </span>
+      </a>
+      <a class="ch-row" href="chapters/chapter-17.html">
+        <span class="ch-row__n">17</span>
+        <span>
+          <span class="ch-row__t">결론</span>
+          <span class="ch-row__sub">Conclusion</span>
+        </span>
+        <span class="ch-row__meta">
+          <span class="tag">번역 준비 중</span>
+          <span class="ch-row__arrow"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </span>
+      </a>
+      <a class="ch-row" href="chapters/references.html">
+        <span class="ch-row__n">—</span>
+        <span>
+          <span class="ch-row__t">참고 문헌</span>
+          <span class="ch-row__sub">References</span>
+        </span>
+        <span class="ch-row__meta">
+          <span class="tag tag--ko">한국어</span>
+          <span class="ch-row__arrow"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </span>
+      </a>
+    </div>
+  </section>
+    </div>
+  </section>
+</main>
+<footer class="footer">
+  <div class="shell">
+    <div class="footer__grid">
+      <div>
+        <img class="footer__mark" src="assets/img/alto-logo.png" alt="Alto Logic"/>
+        <p>스탠퍼드 <i>Introduction to Logic</i>을 바탕으로 한 한국어 논리학 강좌입니다.</p>
+      </div>
+      <div>
+        <h4>강좌</h4>
+        <ul>
+          <li><a href="curriculum.html">커리큘럼</a></li>
+          <li><a href="chapters/preface.html">서문부터 읽기</a></li>
+          <li><a href="about.html">강좌 소개 · 출처</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>원문</h4>
+        <ul>
+          <li><a href="http://intrologic.stanford.edu/" target="_blank" rel="noopener">Stanford Intro to Logic</a></li>
+          <li><a href="http://logic.stanford.edu/logica" target="_blank" rel="noopener">Logica 증명 도구</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__base">
+      <span>Alto Logic — <a href="index.html">AltoMind</a>가 만듭니다</span>
+      <span>강좌 원문 · Michael Genesereth, Eric Kao — Stanford University</span>
+    </div>
+  </div>
+</footer>
+<script src="assets/js/alto.js"></script>
+</body>
+</html>

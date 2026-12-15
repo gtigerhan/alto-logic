@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>AltoMind - 논리와 인공지능</title>
+<meta name="description" content="AltoMind는 형식 논리와 인공지능을 함께 연구하는 그룹입니다. 피치(Fitch) 증명을 스스로 찾는 강화학습 에이전트를 개발하고, 한국어 논리학 강좌 Alto Logic을 만들고 있습니다."/>
+<link rel="icon" type="image/png" href="assets/img/alto-icon.png"/>
+<link rel="apple-touch-icon" href="assets/img/alto-icon-180.png"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"/>
+<link rel="stylesheet" href="assets/css/alto.css"/>
+<script>
+  /* Apply the stored theme before first paint to avoid a flash. */
+  (function () {
+    try {
+      var t = localStorage.getItem('alto-theme') || 'system';
+      if (t === 'system') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', t);
+      document.documentElement.classList.add('js');
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+<header class="nav">
+  <div class="shell nav__inner">
+    <a class="brand" href="index.html" aria-label="AltoMind 홈">
+      <img class="brand__mark" src="assets/img/alto-logo.png" alt="Alto"/>
+    </a>
+    <nav class="nav__links" aria-label="주 메뉴">
+      <a class="nav__link" href="index.html" aria-current="page">홈</a>
+      <a class="nav__link" href="index.html#research">연구</a>
+      <a class="nav__link" href="index.html#fitch">Fitch Solver</a>
+      <a class="nav__link" href="index.html#team">그룹 소개</a>
+    </nav>
+    <div class="nav__tools">
+      <a class="nav__cross nav__cross--enter" href="curriculum.html" aria-label="Alto Logic 강좌로 이동">
+        알토로직
+        <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <a class="icon-btn" href="settings.html" aria-label="프로필 및 설정">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.4"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg>
+      </a>
+      <button class="icon-btn nav__burger" type="button" aria-label="메뉴 열기" aria-expanded="false">
+        <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+
+<main id="main">
+
+  <!-- ================================================================ hero -->
+  <section class="hero">
+    <div class="hero__glow" aria-hidden="true"></div>
+    <div class="shell hero__inner">
+      <div class="hero__copy">
+        <span class="eyebrow reveal">AltoMind — Logic &amp; AI</span>
+        <h1 class="reveal">증명을 찾는<br/><span class="gradient-text">기계를 만듭니다</span></h1>
+        <div class="hero__cta reveal">
+          <a class="btn btn--primary" href="#fitch">
+            진행 중인 연구
+            <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="btn btn--ghost" href="curriculum.html">Alto Logic 강좌</a>
+        </div>
+      </div>
+      <div class="hero__graph reveal">
+      <svg class="kgx" viewBox="0 0 640 330" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="kgx-g" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#6FD3B4"/>
+            <stop offset="100%" stop-color="#7FADF2"/>
+          </linearGradient>
+          <marker id="kgx-arrow" viewBox="0 0 10 10" refX="9" refY="5"
+                  markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+            <path d="M0 1 L9 5 L0 9 z" fill="currentColor"/>
+          </marker>
+        </defs>
+      <g class="kgx__edges">
+        <path class="kgx__edge" d="M104.7 150.7 Q186.0 143.5 237.5 80.3" marker-end="url(#kgx-arrow)"/>
+        <path class="kgx__edge" d="M96.4 195.8 Q102.0 230.3 135.6 240.2" marker-end="url(#kgx-arrow)"/>
+        <path class="kgx__edge" d="M103.4 148.5 Q144.3 145.6 165.1 110.2" marker-end="url(#kgx-arrow)"/>
+        <path class="kgx__edge" d="M209.3 87.4 Q227.3 93.8 235.8 76.6" marker-end="url(#kgx-arrow)"/>
+        <path class="kgx__edge" d="M306.9 59.7 Q353.4 78.0 397.1 53.8" marker-end="url(#kgx-arrow)"/>
+        <path class="kgx__edge" d="M293.1 89.9 Q295.7 124.2 327.9 136.1" marker-end="url(#kgx-arrow)"/>
+        <path class="kgx__edge" d="M165.3 235.4 Q198.6 183.0 183.7 122.6" marker-end="url(#kgx-arrow)"/>
+        <path class="kgx__edge" d="M192.8 272.0 Q226.6 296.0 265.3 280.8" marker-end="url(#kgx-arrow)"/>
+        <path class="kgx__edge" d="M330.9 282.2 Q394.9 303.3 454.1 271.2" marker-end="url(#kgx-arrow)"/>
+        <path class="kgx__edge" d="M381.2 189.1 Q407.0 237.3 460.8 246.9" marker-end="url(#kgx-arrow)"/>
+        <path class="kgx__edge" d="M387.7 163.3 Q461.9 184.1 528.3 144.9" marker-end="url(#kgx-arrow)"/>
+        <path class="kgx__edge" d="M532.3 144.4 Q458.1 123.7 391.7 162.8" marker-end="url(#kgx-arrow)"/>
+        <path class="kgx__edge" d="M411.9 71.5 Q376.2 92.7 373.1 134.0" marker-end="url(#kgx-arrow)"/>
+      </g>
+      <g class="kgx__flows">
+        <path class="kgx__flow" d="M104.7 150.7 Q186.0 143.5 237.5 80.3" pathLength="100" style="--d:0.00s"/>
+        <path class="kgx__flow" d="M96.4 195.8 Q102.0 230.3 135.6 240.2" pathLength="100" style="--d:-0.62s"/>
+        <path class="kgx__flow" d="M103.4 148.5 Q144.3 145.6 165.1 110.2" pathLength="100" style="--d:-1.24s"/>
+        <path class="kgx__flow" d="M209.3 87.4 Q227.3 93.8 235.8 76.6" pathLength="100" style="--d:-1.86s"/>
+        <path class="kgx__flow" d="M306.9 59.7 Q353.4 78.0 397.1 53.8" pathLength="100" style="--d:-2.48s"/>
+        <path class="kgx__flow" d="M293.1 89.9 Q295.7 124.2 327.9 136.1" pathLength="100" style="--d:-3.10s"/>
+        <path class="kgx__flow" d="M165.3 235.4 Q198.6 183.0 183.7 122.6" pathLength="100" style="--d:-3.72s"/>
+        <path class="kgx__flow" d="M192.8 272.0 Q226.6 296.0 265.3 280.8" pathLength="100" style="--d:-4.34s"/>
+        <path class="kgx__flow" d="M330.9 282.2 Q394.9 303.3 454.1 271.2" pathLength="100" style="--d:-4.96s"/>
+        <path class="kgx__flow" d="M381.2 189.1 Q407.0 237.3 460.8 246.9" pathLength="100" style="--d:-5.58s"/>
+        <path class="kgx__flow" d="M387.7 163.3 Q461.9 184.1 528.3 144.9" pathLength="100" style="--d:-6.20s"/>
+        <path class="kgx__flow" d="M532.3 144.4 Q458.1 123.7 391.7 162.8" pathLength="100" style="--d:-6.82s"/>
+        <path class="kgx__flow" d="M411.9 71.5 Q376.2 92.7 373.1 134.0" pathLength="100" style="--d:-7.44s"/>
+      </g>
+      <g class="kgx__nodes">
+        <g class="kgx__node" style="--d:0.00s">
+          <circle class="kgx__halo" cx="72" cy="168" r="41"/>
+          <circle class="kgx__disc" cx="72" cy="168" r="32"/>
+          <text x="72" y="168">논리</text>
+        </g>
+        <g class="kgx__node" style="--d:-0.80s">
+          <circle class="kgx__halo" cx="272" cy="62" r="39"/>
+          <circle class="kgx__disc" cx="272" cy="62" r="30"/>
+          <text x="272" y="62">증명</text>
+        </g>
+        <g class="kgx__node" style="--d:-1.60s">
+          <circle class="kgx__halo" cx="160" cy="268" r="37"/>
+          <circle class="kgx__disc" cx="160" cy="268" r="28"/>
+          <text x="160" y="268">규칙</text>
+        </g>
+        <g class="kgx__node" style="--d:-2.40s">
+          <circle class="kgx__halo" cx="352" cy="168" r="40"/>
+          <circle class="kgx__disc" cx="352" cy="168" r="31"/>
+          <text x="352" y="168">탐색</text>
+        </g>
+        <g class="kgx__node" style="--d:-3.20s">
+          <circle class="kgx__halo" cx="566" cy="140" r="38"/>
+          <circle class="kgx__disc" cx="566" cy="140" r="29"/>
+          <text x="566" y="140">학습</text>
+        </g>
+        <g class="kgx__node" style="--d:-4.00s">
+          <circle class="kgx__halo" cx="300" cy="285" r="35"/>
+          <circle class="kgx__disc" cx="300" cy="285" r="26"/>
+          <text x="300" y="285">가정</text>
+        </g>
+        <g class="kgx__node" style="--d:-4.80s">
+          <circle class="kgx__halo" cx="490" cy="268" r="36"/>
+          <circle class="kgx__disc" cx="490" cy="268" r="27"/>
+          <text x="490" y="268">결론</text>
+        </g>
+        <g class="kgx__node kgx__node--sm" style="--d:-5.60s">
+          <circle class="kgx__halo" cx="424" cy="52" r="27"/>
+          <circle class="kgx__disc" cx="424" cy="52" r="18"/>
+          <text x="424" y="52">∀</text>
+        </g>
+        <g class="kgx__node kgx__node--sm" style="--d:-6.40s">
+          <circle class="kgx__halo" cx="188" cy="96" r="27"/>
+          <circle class="kgx__disc" cx="188" cy="96" r="18"/>
+          <text x="188" y="96">⇒</text>
+        </g>
+      </g>
+      </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================= band -->
+  <section class="band">
+    <p class="sr-only">AltoMind · Neuro-symbolic AI · Fitch · Knowledge · Insurance · XAI</p>
+    <!-- 6 identical sets; the track travels exactly -50%, so set 4 lands where
+         set 1 began and the wrap is invisible. -->
+    <div class="band__viewport" aria-hidden="true">
+      <div class="band__track">
+        <span class="band__item"><img class="band__logo" src="assets/img/alto-logo.png" alt=""/>Mind</span>
+        <span class="band__sep"></span>
+        <span class="band__item">Neuro-symbolic AI</span>
+        <span class="band__sep"></span>
+        <span class="band__item">Fitch</span>
+        <span class="band__sep"></span>
+        <span class="band__item">Knowledge</span>
+        <span class="band__sep"></span>
+        <span class="band__item">Insurance</span>
+        <span class="band__sep"></span>
+        <span class="band__item">XAI</span>
+        <span class="band__sep"></span>
+        <span class="band__item"><img class="band__logo" src="assets/img/alto-logo.png" alt=""/>Mind</span>
+        <span class="band__sep"></span>
+        <span class="band__item">Neuro-symbolic AI</span>
+        <span class="band__sep"></span>
+        <span class="band__item">Fitch</span>
+        <span class="band__sep"></span>
+        <span class="band__item">Knowledge</span>
+        <span class="band__sep"></span>
+        <span class="band__item">Insurance</span>
+        <span class="band__sep"></span>
+        <span class="band__item">XAI</span>
+        <span class="band__sep"></span>
+        <span class="band__item"><img class="band__logo" src="assets/img/alto-logo.png" alt=""/>Mind</span>
+        <span class="band__sep"></span>
+        <span class="band__item">Neuro-symbolic AI</span>
+        <span class="band__sep"></span>
+        <span class="band__item">Fitch</span>
+        <span class="band__sep"></span>
+        <span class="band__item">Knowledge</span>
+        <span class="band__sep"></span>
+        <span class="band__item">Insurance</span>
+        <span class="band__sep"></span>
+        <span class="band__item">XAI</span>
+        <span class="band__sep"></span>
+        <span class="band__item"><img class="band__logo" src="assets/img/alto-logo.png" alt=""/>Mind</span>
+        <span class="band__sep"></span>
+        <span class="band__item">Neuro-symbolic AI</span>
+        <span class="band__sep"></span>
+        <span class="band__item">Fitch</span>
+        <span class="band__sep"></span>
+        <span class="band__item">Knowledge</span>
+        <span class="band__sep"></span>
+        <span class="band__item">Insurance</span>
+        <span class="band__sep"></span>
+        <span class="band__item">XAI</span>
+        <span class="band__sep"></span>
+        <span class="band__item"><img class="band__logo" src="assets/img/alto-logo.png" alt=""/>Mind</span>
+        <span class="band__sep"></span>
+        <span class="band__item">Neuro-symbolic AI</span>
+        <span class="band__sep"></span>
+        <span class="band__item">Fitch</span>
+        <span class="band__sep"></span>
+        <span class="band__item">Knowledge</span>
+        <span class="band__sep"></span>
+        <span class="band__item">Insurance</span>
+        <span class="band__sep"></span>
+        <span class="band__item">XAI</span>
+        <span class="band__sep"></span>
+        <span class="band__item"><img class="band__logo" src="assets/img/alto-logo.png" alt=""/>Mind</span>
+        <span class="band__sep"></span>
+        <span class="band__item">Neuro-symbolic AI</span>
+        <span class="band__sep"></span>
+        <span class="band__item">Fitch</span>
+        <span class="band__sep"></span>
+        <span class="band__item">Knowledge</span>
+        <span class="band__sep"></span>
+        <span class="band__item">Insurance</span>
+        <span class="band__sep"></span>
+        <span class="band__item">XAI</span>
+        <span class="band__sep"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ research -->
+  <section class="section" id="research">
+    <div class="shell">
+      <div class="section__head reveal">
+        <span class="eyebrow">Research</span>
+        <h2>무엇을 연구하나</h2>
+        <p>논리는 무엇이 무엇으로부터 따라 나오는지를 정확하게 규정합니다.
+           학습은 그 규칙을 어떻게 적용할지를 경험에서 찾아냅니다. 저희는 이 둘을 붙이는 일을 합니다.</p>
+      </div>
+      <div class="grid-3">
+        <article class="card reveal">
+          <div class="card__icon">
+            <svg viewBox="0 0 24 24"><path d="M12 3v6m0 0-4 4m4-4 4 4M8 13v4a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2v-4"/><circle cx="12" cy="3" r="1.6"/></svg>
+          </div>
+          <h3>증명 탐색</h3>
+          <p>자연 연역에서 하나의 증명은 규칙 적용의 수열입니다. 가정을 열고 닫는 구조 때문에
+             탐색 공간은 단순한 직선이 아니라 가지를 치는 나무가 됩니다. 이 공간을 어떻게
+             효율적으로 훑을 것인가가 출발점입니다.</p>
+        </article>
+        <article class="card reveal">
+          <div class="card__icon">
+            <svg viewBox="0 0 24 24"><path d="M4 17V9m5 8V5m5 12v-6m5 6V7"/><path d="M3 21h18"/></svg>
+          </div>
+          <h3>강화학습</h3>
+          <p>증명이 완성되었는지 여부는 기계가 스스로 검증할 수 있습니다. 정답지를 사람이
+             달아 줄 필요가 없다는 뜻입니다. 보상이 희소하다는 어려움은 남지만,
+             그만큼 자기 대국식 학습이 잘 어울리는 영역입니다.</p>
+        </article>
+        <article class="card reveal">
+          <div class="card__icon">
+            <svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M9 8h6"/></svg>
+          </div>
+          <h3>교육과 도구</h3>
+          <p>증명을 푸는 기계를 만들려면 먼저 증명을 정확히 형식화해야 합니다. 그 과정에서
+             정리한 내용을 <b>Alto Logic</b> 강좌로 공개하고 있습니다. 연구와 교재가
+             같은 형식 체계를 공유합니다.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- =============================================================== fitch -->
+  <section class="section" id="fitch" style="background:var(--bg-sunk);border-block:1px solid var(--line)">
+    <div class="shell">
+      <div class="section__head reveal">
+        <span class="eyebrow">Current Project</span>
+        <h2>Fitch Solver — 증명을 찾는 강화학습 에이전트</h2>
+        <p>피치(Fitch) 표기법으로 쓰인 자연 연역 증명을, 사람의 풀이를 흉내 내는 대신
+           스스로 탐색해 완성하는 에이전트를 만들고 있습니다.</p>
+      </div>
+
+      <div class="project reveal">
+        <div class="project__body">
+          <span class="status status--active">계획 및 설계 단계</span>
+          <h3>왜 하필 피치 증명인가</h3>
+          <p>피치 체계는 강화학습 환경으로 만들기에 드물게 알맞은 성질을 갖고 있습니다.
+             규칙의 수가 적고 정확하게 정의되어 있어 행동 공간을 명확히 적을 수 있습니다.
+             증명이 끝났는지는 기계적으로 판정되므로, 보상 함수에 사람의 판단이 끼어들지 않습니다.</p>
+          <p>동시에 결코 쉬운 문제도 아닙니다. 가정을 여는 순간 증명은 하위 증명으로
+             갈라지고, 어떤 가정을 언제 열지는 국소적인 정보만으로 판단하기 어렵습니다.
+             한 줄만 잘못 골라도 탐색은 금세 발산합니다. 짧고 정확한 증명을 찾는 일은
+             그 자체로 탐색과 계획의 문제입니다.</p>
+          <p>목표는 단순히 증명을 하나 찾는 것이 아니라, <b>짧은</b> 증명을 찾고
+             학습하지 않은 문제로도 <b>일반화</b>하는 것입니다.</p>
+        </div>
+
+        <div class="project__side">
+          <h4>목표 예시 — 가언 삼단논법</h4>
+          <div class="fitch">
+            <div class="fitch__row"><span class="fitch__n">1</span><span><span class="fitch__bar">p ⇒ q</span> <span class="fitch__rule">전제</span></span></div>
+            <div class="fitch__row"><span class="fitch__n">2</span><span><span class="fitch__bar">q ⇒ r</span> <span class="fitch__rule">전제</span></span></div>
+            <div class="fitch__row"><span class="fitch__n">3</span><span><span class="fitch__bar fitch__assume">p</span> <span class="fitch__rule">가정</span></span></div>
+            <div class="fitch__row"><span class="fitch__n">4</span><span><span class="fitch__bar fitch__assume">q</span> <span class="fitch__rule">⇒제거 1,3</span></span></div>
+            <div class="fitch__row"><span class="fitch__n">5</span><span><span class="fitch__bar fitch__assume">r</span> <span class="fitch__rule">⇒제거 2,4</span></span></div>
+            <div class="fitch__row"><span class="fitch__n">6</span><span><span class="fitch__bar fitch__goal">p ⇒ r</span> <span class="fitch__rule">⇒도입 3–5</span></span></div>
+          </div>
+          <p style="font-size:.85rem;color:var(--muted);margin-top:16px;line-height:1.7">
+            3행에서 가정을 여는 선택이 이 증명의 전부입니다. 그 한 수를 언제 두어야 하는지를
+            에이전트가 배울 수 있는지가 질문입니다.
+          </p>
+        </div>
+      </div>
+
+      <div class="section__head reveal" style="margin-top:72px;margin-bottom:28px">
+        <h3 style="font-size:1.25rem">접근 방법</h3>
+      </div>
+      <div class="grid-3">
+        <article class="card reveal">
+          <h3>환경</h3>
+          <ol class="steps" style="padding:0;margin-top:16px">
+            <li><strong>상태</strong><span>지금까지 유도된 줄, 열려 있는 가정, 증명 목표</span></li>
+            <li><strong>행동</strong><span>규칙 하나를 이미 있는 줄에 적용하거나, 가정을 열고 닫기</span></li>
+            <li><strong>보상</strong><span>증명 완성 시 지급하고, 길이에 따라 감점</span></li>
+          </ol>
+        </article>
+        <article class="card reveal">
+          <h3>학습</h3>
+          <ol class="steps" style="padding:0;margin-top:16px">
+            <li><strong>문제 생성기</strong><span>난이도를 조절할 수 있는 문제를 자동으로 만들어 커리큘럼 구성</span></li>
+            <li><strong>탐색 결합</strong><span>정책을 그대로 쓰지 않고 탐색의 길잡이로 사용</span></li>
+            <li><strong>자기 개선</strong><span>찾아낸 증명을 다시 학습 데이터로 환원</span></li>
+          </ol>
+        </article>
+        <article class="card reveal">
+          <h3>평가</h3>
+          <ol class="steps" style="padding:0;margin-top:16px">
+            <li><strong>교재 문제</strong><span>학습에 쓰지 않은 연습문제로 일반화 성능 측정</span></li>
+            <li><strong>증명 길이</strong><span>사람이 쓴 모범 증명과 길이를 비교</span></li>
+            <li><strong>건전성</strong><span>산출된 증명을 독립적인 검증기로 재확인</span></li>
+          </ol>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================== course -->
+  <section class="section" id="course">
+    <div class="shell">
+      <div class="section__head reveal">
+        <span class="eyebrow">Alto Logic</span>
+        <h2>한국어 논리학 강좌</h2>
+        <p>스탠퍼드 대학교의 <i>Introduction to Logic</i>을 바탕으로, 형식 논리를 한국어로
+           읽을 수 있게 옮기고 있습니다. 연구에서 쓰는 개념과 같은 체계를 다룹니다.</p>
+      </div>
+
+      <div class="reveal">
+        <a class="linkrow" href="curriculum.html">
+          <span>
+            <strong>커리큘럼 전체 보기</strong>
+            <span>서문과 17개 장, 참고 문헌 — 다섯 단계로 구성된 학습 과정</span>
+          </span>
+          <span class="ch-row__arrow"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+        <a class="linkrow" href="chapters/chapter-05.html">
+          <span>
+            <strong>5장 · 자연 연역</strong>
+            <span>Fitch Solver 연구가 다루는 바로 그 증명 체계를 소개하는 장</span>
+          </span>
+          <span class="ch-row__arrow"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+        <a class="linkrow" href="chapters/chapter-10.html">
+          <span>
+            <strong>10장 · 피치 증명</strong>
+            <span>한정 기호를 다루는 네 가지 규칙 — 전칭·존재의 도입과 제거</span>
+          </span>
+          <span class="ch-row__arrow"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+        <a class="linkrow" href="about.html">
+          <span>
+            <strong>강좌 소개와 출처</strong>
+            <span>강좌 구성, 학습 방법, 원저작물 안내</span>
+          </span>
+          <span class="ch-row__arrow"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================ team -->
+  <section class="section" id="team" style="background:var(--bg-sunk);border-block:1px solid var(--line)">
+    <div class="shell">
+      <div class="section__head reveal" style="margin-bottom:24px">
+        <span class="eyebrow">Group</span>
+        <h2>AltoMind</h2>
+        <p>논리와 인공지능을 함께 공부하고 만드는 사람들입니다.</p>
+      </div>
+      <!-- TODO(AltoMind): 구성원, 소속, 연락처를 여기에 채우세요. -->
+      <p class="reveal" style="max-width:60ch;color:var(--muted);font-size:.95rem">
+        구성원 소개와 연락처는 준비 중입니다.
+      </p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="shell">
+    <div class="footer__grid">
+      <div>
+        <img class="footer__mark" src="assets/img/alto-logo.png" alt="AltoMind"/>
+        <p>논리와 인공지능을 함께 연구하는 그룹입니다. <b>Alto Logic</b>은 저희가 만드는
+           한국어 논리학 강좌입니다.</p>
+      </div>
+      <div>
+        <h4>연구</h4>
+        <ul>
+          <li><a href="index.html#research">연구 주제</a></li>
+          <li><a href="index.html#fitch">Fitch Solver</a></li>
+          <li><a href="index.html#course">Alto Logic</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>강좌</h4>
+        <ul>
+          <li><a href="curriculum.html">커리큘럼</a></li>
+          <li><a href="chapters/preface.html">서문</a></li>
+          <li><a href="about.html">강좌 소개 · 출처</a></li>
+          <li><a href="https://github.com/gtigerhan/alto-logic" target="_blank" rel="noopener">소스 저장소 · GitHub</a></li>
+          <li><a href="http://intrologic.stanford.edu/" target="_blank" rel="noopener">Stanford Intro to Logic</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__base">
+      <span>© 2026 AltoMind</span>
+      <span>강좌 원문 · Michael Genesereth, Eric Kao — Stanford University</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/alto.js"></script>
+</body>
+</html>

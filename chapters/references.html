@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>참고 문헌 - Alto Logic</title>
+<meta name="description" content="더 깊이 공부하고 싶은 사람을 위한 원서 목록입니다."/>
+<link rel="icon" type="image/png" href="../assets/img/alto-icon.png"/>
+<link rel="apple-touch-icon" href="../assets/img/alto-icon-180.png"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"/>
+<link rel="stylesheet" href="../assets/css/alto.css"/>
+<script>
+  /* Apply the stored theme before first paint to avoid a flash. */
+  (function () {
+    try {
+      var t = localStorage.getItem('alto-theme') || 'system';
+      if (t === 'system') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', t);
+      document.documentElement.classList.add('js');
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body class="site-course">
+<div class="progress" aria-hidden="true"></div>
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+<button class="menu-btn" type="button" data-menu-toggle aria-controls="site-menu" aria-expanded="false" aria-label="메뉴 열기">
+  <svg class="i-open" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  <svg class="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+</button>
+<div class="menu-scrim" data-menu-scrim hidden></div>
+<nav class="menu-panel" id="site-menu" aria-label="강좌 메뉴" hidden>
+  <a class="menu-panel__brand" href="../curriculum.html">
+    <img src="../assets/img/alto-logo.png" alt="Alto"/>
+    <span class="is-course">Logic</span>
+  </a>
+  <a class="menu-panel__link" href="../curriculum.html">커리큘럼</a>
+  <a class="menu-panel__link" href="../chapters/preface.html" aria-current="page">학습하기</a>
+  <a class="menu-panel__link" href="../prove.html">증명 연습</a>
+  <a class="menu-panel__link" href="../about.html">강좌 소개</a>
+  <a class="menu-panel__link" href="../settings.html">프로필 &amp; 설정</a>
+  <div class="menu-panel__foot">
+    <a class="menu-cross" href="../index.html">
+      <svg viewBox="0 0 24 24"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+      AltoMind
+    </a>
+  </div>
+</nav>
+
+<main class="reader" id="main" data-lang="ko">
+
+  <aside class="rail rail--left">
+    <button class="rail__toggle" type="button" aria-expanded="false">
+      <span>목차 · 참고 문헌 참고 문헌</span>
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+    </button>
+    <div class="rail__body">
+      <div class="rail__group">
+        <div class="rail__title">시작하기</div>
+        <a class="toc-ch" href="preface.html"><span class="toc-ch__n">—</span>서문</a>
+        <a class="toc-ch" href="chapter-01.html"><span class="toc-ch__n">01</span>서론</a>
+      </div>
+      <div class="rail__group">
+        <div class="rail__title">명제 논리</div>
+        <a class="toc-ch" href="chapter-02.html"><span class="toc-ch__n">02</span>명제 논리</a>
+        <a class="toc-ch" href="chapter-03.html"><span class="toc-ch__n">03</span>명제 분석</a>
+        <a class="toc-ch" href="chapter-04.html"><span class="toc-ch__n">04</span>직접 증명</a>
+        <a class="toc-ch" href="chapter-05.html"><span class="toc-ch__n">05</span>자연 연역</a>
+        <a class="toc-ch" href="chapter-06.html"><span class="toc-ch__n">06</span>분해 증명</a>
+      </div>
+      <div class="rail__group">
+        <div class="rail__title">관계 논리</div>
+        <a class="toc-ch" href="chapter-07.html"><span class="toc-ch__n">07</span>관계 논리</a>
+        <a class="toc-ch" href="chapter-08.html"><span class="toc-ch__n">08</span>관계 분석</a>
+        <a class="toc-ch" href="chapter-09.html"><span class="toc-ch__n">09</span>모델 검사</a>
+        <a class="toc-ch" href="chapter-10.html"><span class="toc-ch__n">10</span>피치 증명</a>
+      </div>
+      <div class="rail__group">
+        <div class="rail__title">항 논리</div>
+        <a class="toc-ch" href="chapter-11.html"><span class="toc-ch__n">11</span>항 논리</a>
+        <a class="toc-ch" href="chapter-12.html"><span class="toc-ch__n">12</span>피치 증명</a>
+        <a class="toc-ch" href="chapter-13.html"><span class="toc-ch__n">13</span>귀납법</a>
+        <a class="toc-ch" href="chapter-14.html"><span class="toc-ch__n">14</span>분해 원리</a>
+      </div>
+      <div class="rail__group">
+        <div class="rail__title">심화와 마무리</div>
+        <a class="toc-ch" href="chapter-15.html"><span class="toc-ch__n">15</span>동일성</a>
+        <a class="toc-ch" href="chapter-16.html"><span class="toc-ch__n">16</span>1차 논리</a>
+        <a class="toc-ch" href="chapter-17.html"><span class="toc-ch__n">17</span>결론</a>
+        <a class="toc-ch" href="references.html" aria-current="page"><span class="toc-ch__n">—</span>참고 문헌</a>
+      </div>
+    </div>
+  </aside>
+
+  <article class="doc" data-lang="ko">
+    <header class="doc__head">
+      <div class="doc__kicker">
+        <a class="doc__course" href="../curriculum.html">Alto Logic</a>
+        
+      </div>
+      <h1>참고 문헌</h1>
+      <div class="doc__en-title">References</div>
+      <div class="langbar">
+        <div class="seg" role="tablist" aria-label="보기 방식">
+          <button type="button" role="tab" data-lang="ko" aria-selected="true">한국어</button>
+          <button type="button" role="tab" data-lang="en" aria-selected="false">원문 보기</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ====================================================================
+         KOREAN PANE — 이 영역만 편집하세요.
+         KO:START ~ KO:END 사이의 내용은 build.py 재실행 시에도 보존됩니다.
+         ==================================================================== -->
+    <div class="prose lang-pane" id="pane-ko">
+<!-- KO:START -->
+  <p>더 깊이 공부하고 싶은 분을 위해 원저자가 추천한 문헌 목록입니다.
+     서지 정보는 원문 표기를 그대로 두었습니다.</p>
+
+  <ul>
+    <li>David Barker-Plummer, Jon Barwise, John Etchemendy.
+        <cite>Language, Proof, and Logic</cite>. CSLI Publications, Stanford, CA, 2nd edition, 2011.</li>
+    <li>Armin Biere, Marijn J. H. Heule, Hans van Maaren, Toby Walsh (eds.).
+        <cite>Handbook of Satisfiability</cite>, Frontiers in Artificial Intelligence and
+        Applications 185. IOS Press, Lansdale, PA, 2009.</li>
+    <li>Hans K. Büning, T. Lettmann.
+        <cite>Propositional Logic: Deduction and Algorithms</cite>.
+        Cambridge University Press, New York, NY, 1999.</li>
+    <li>Chin-Liang Chang, Richard C. Lee.
+        <cite>Symbolic Logic and Mechanical Theorem Proving</cite> (Computer Science Classics).
+        Academic Press, Salt Lake City, UT, 1973.</li>
+    <li>Herbert B. Enderton.
+        <cite>A Mathematical Introduction to Logic</cite>.
+        Academic Press, Salt Lake City, UT, 2nd edition, 2001.</li>
+    <li>Timothy Hinrichs, Michael Genesereth. <cite>Herbrand Logic</cite>.
+        Technical Report LG-2006-02, Stanford University, Stanford, CA, 2006.
+        <a href="http://logic.stanford.edu/reports/LG-2006-02.pdf" target="_blank" rel="noopener">PDF</a></li>
+    <li>John Alan Robinson, Andrei Voronkov (eds.).
+        <cite>Handbook of Automated Reasoning</cite> (2 volumes).
+        MIT Press, Cambridge, MA, 2001.</li>
+  </ul>
+<!-- KO:END -->
+    </div>
+
+    <!-- ====================================================================
+         원문 PANE — 스탠퍼드 사이트를 그대로 불러옵니다. 자동 생성 영역입니다.
+         ==================================================================== -->
+    <div class="lang-pane" id="pane-en" hidden>
+    <div class="embed" data-embed-src="http://intrologic.stanford.edu/chapters/references.html">
+      <div class="embed__bar">
+        <span class="embed__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="embed__host">intrologic.stanford.edu</span>
+        <a class="embed__open" href="http://intrologic.stanford.edu/chapters/references.html" target="_blank" rel="noopener">
+          새 탭에서 열기
+          <svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-8.5 8.5M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>
+        </a>
+      </div>
+      <div class="embed__stage">
+        <p class="embed__status">스탠퍼드 원문을 불러오는 중…</p>
+      </div>
+    </div>
+
+    <div class="embed-fallback" hidden>
+      <div class="pending__icon">
+        <svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-8.5 8.5M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>
+      </div>
+      <h2>원문은 스탠퍼드 사이트에서 열립니다</h2>
+      <p class="embed-fallback__why">이 페이지 안에 원문을 직접 표시할 수 없어 새 탭 링크로 대신합니다.</p>
+      <a class="btn btn--grad" href="http://intrologic.stanford.edu/chapters/references.html" target="_blank" rel="noopener">
+        원문 열기 — 참고 문헌 References
+        <svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-8.5 8.5M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>
+      </a>
+    </div>
+
+    <noscript>
+      <div class="embed-fallback" style="display:block">
+        <h2>원문 보기</h2>
+        <p class="embed-fallback__why"><a href="http://intrologic.stanford.edu/chapters/references.html" target="_blank" rel="noopener">http://intrologic.stanford.edu/chapters/references.html</a></p>
+      </div>
+    </noscript>
+    </div>
+
+    <nav class="doc__nav" aria-label="장 이동">
+      <a class="navcard navcard--prev" href="chapter-17.html"><span>이전</span><strong>17장 · 결론</strong></a>
+      <div class="navcard navcard--empty"></div>
+    </nav>
+  </article>
+
+  <aside class="rail rail--right">
+    <div class="rail__title">이 장의 목차</div>
+    <nav class="mini-toc" aria-label="섹션 목차"></nav>
+  </aside>
+
+</main>
+
+<footer class="footer">
+  <div class="shell">
+    <div class="footer__grid">
+      <div>
+        <img class="footer__mark" src="../assets/img/alto-logo.png" alt="Alto Logic"/>
+        <p>스탠퍼드 <i>Introduction to Logic</i>을 바탕으로 한 한국어 논리학 강좌입니다.</p>
+      </div>
+      <div>
+        <h4>강좌</h4>
+        <ul>
+          <li><a href="../curriculum.html">커리큘럼</a></li>
+          <li><a href="../chapters/preface.html">서문부터 읽기</a></li>
+          <li><a href="../about.html">강좌 소개 · 출처</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>원문</h4>
+        <ul>
+          <li><a href="http://intrologic.stanford.edu/" target="_blank" rel="noopener">Stanford Intro to Logic</a></li>
+          <li><a href="http://logic.stanford.edu/logica" target="_blank" rel="noopener">Logica 증명 도구</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__base">
+      <span>Alto Logic — <a href="../index.html">AltoMind</a>가 만듭니다</span>
+      <span>강좌 원문 · Michael Genesereth, Eric Kao — Stanford University</span>
+    </div>
+  </div>
+</footer>
+<script src="../assets/js/alto.js"></script>
+</body>
+</html>

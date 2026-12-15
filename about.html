@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>강좌 소개 - Alto Logic</title>
+<meta name="description" content="Alto Logic 강좌의 구성과 학습 방법, 그리고 스탠퍼드 원문 출처 안내."/>
+<link rel="icon" type="image/png" href="assets/img/alto-icon.png"/>
+<link rel="apple-touch-icon" href="assets/img/alto-icon-180.png"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"/>
+<link rel="stylesheet" href="assets/css/alto.css"/>
+<script>
+  (function () {
+    try {
+      var t = localStorage.getItem('alto-theme') || 'system';
+      if (t === 'system') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', t);
+      document.documentElement.classList.add('js');
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body class="site-course">
+
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+<button class="menu-btn" type="button" data-menu-toggle aria-controls="site-menu" aria-expanded="false" aria-label="메뉴 열기">
+  <svg class="i-open" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  <svg class="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+</button>
+<div class="menu-scrim" data-menu-scrim hidden></div>
+<nav class="menu-panel" id="site-menu" aria-label="강좌 메뉴" hidden>
+  <a class="menu-panel__brand" href="curriculum.html">
+    <img src="assets/img/alto-logo.png" alt="Alto"/>
+    <span class="is-course">Logic</span>
+  </a>
+  <a class="menu-panel__link" href="curriculum.html">커리큘럼</a>
+  <a class="menu-panel__link" href="chapters/preface.html">학습하기</a>
+  <a class="menu-panel__link" href="prove.html">증명 연습</a>
+  <a class="menu-panel__link" href="about.html" aria-current="page">강좌 소개</a>
+  <a class="menu-panel__link" href="settings.html">프로필 &amp; 설정</a>
+  <div class="menu-panel__foot">
+    <a class="menu-cross" href="index.html">
+      <svg viewBox="0 0 24 24"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+      AltoMind
+    </a>
+  </div>
+</nav>
+
+
+<main id="main">
+  <section class="section" style="padding-bottom:0">
+    <div class="shell">
+      <div class="section__head reveal">
+        <span class="eyebrow">Alto Logic</span>
+        <h1>강좌 소개</h1>
+        <p>AltoMind가 만드는 한국어 논리학 입문 강좌입니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:56px">
+    <div class="shell">
+      <div class="prose" style="max-width:716px">
+
+        <h2 id="course">강좌에 대하여</h2>
+        <p>Alto Logic은 스탠퍼드 대학교에서 공개한 논리학 입문 교재
+           <i>Introduction to Logic</i>을 바탕으로 구성한 한국어 학습 과정입니다.
+           서문과 17개 장, 참고 문헌까지 원문의 구성을 그대로 따릅니다.</p>
+        <p>과정은 다섯 단계로 나뉩니다. 명제 논리에서 출발해 관계 논리와 항 논리를 거쳐
+           1차 논리에 도달하며, 각 단계마다 구문론과 의미론을 먼저 다진 뒤 증명 기법으로 넘어갑니다.</p>
+        <p>필요한 배경 지식은 집합과 집합 연산, 그리고 고등학교 수준의 대수뿐입니다.
+           그 외의 선수 과목은 없습니다.</p>
+
+        <h2 id="how">읽는 방법</h2>
+        <p>각 장은 <b>한국어</b>와 <b>원문 보기</b> 두 가지 방식으로 열 수 있습니다.
+           상단의 전환 버튼으로 오가며, 선택한 방식은 브라우저에 기억되어 다음 장에서도 유지됩니다.</p>
+        <p><b>원문 보기</b>는 스탠퍼드 사이트의 해당 장을 이 페이지 안에서 그대로 불러옵니다.
+           원문 자체를 여기에 옮겨 두지 않고, 언제나 원본을 직접 보여 드리는 방식입니다.
+           브라우저 환경에 따라 페이지 안에 표시할 수 없는 경우에는 새 탭 링크로 자동 전환됩니다.</p>
+        <p>한국어 번역이 아직 준비되지 않은 장은 안내 카드가 표시되며, 그 자리에서
+           바로 원문을 열어 보실 수 있습니다. 현재 진행 상황은
+           <a href="curriculum.html">커리큘럼</a>에서 확인하실 수 있습니다.</p>
+        <p>연습문제와 대화형 증명 도구는 원문 사이트에서 제공됩니다.</p>
+
+        <h2 id="source">원문과 저작권</h2>
+        <p>원저작물은 스탠퍼드 대학교 Michael Genesereth 교수와 Eric Kao가 집필한
+           <i>Introduction to Logic</i>이며, 저작권은 원저자와 스탠퍼드 대학교에 있습니다.
+           이 사이트는 원문 텍스트를 복제해 두지 않고, 아래 원본을 그대로 연결합니다.</p>
+        <ul>
+          <li><a href="http://intrologic.stanford.edu/public/chapters.php" target="_blank" rel="noopener">교재 챕터 목록 — intrologic.stanford.edu</a></li>
+          <li><a href="http://intrologic.stanford.edu/public/lessons.php" target="_blank" rel="noopener">레슨과 연습문제</a></li>
+          <li><a href="http://logic.stanford.edu/logica" target="_blank" rel="noopener">Logica — 증명 작성 도구</a></li>
+          <li><a href="https://www.amazon.com/Introduction-Logic-Synthesis-Lectures-Computer/dp/162705636X/" target="_blank" rel="noopener">인쇄판 교재 (Amazon)</a></li>
+        </ul>
+        <p>한국어 본문은 원문을 옮긴 번역이며, 번역에 대한 책임은 AltoMind에 있습니다.</p>
+
+        <h2 id="site">사이트에 대하여</h2>
+        <p>정적 HTML·CSS·JavaScript로만 만들어졌습니다. 빌드 도구도, 프레임워크도, 외부 의존성도
+           없습니다. 서체는 <b>Pretendard</b>를 사용하며, 논리 기호와 수식처럼 자리를 맞춰야 하는 곳에만
+           시스템 고정폭 서체를 씁니다.
+           밝은 테마와 어두운 테마를 지원하며, 처음 방문할 때는 사용 중인 기기의 설정을 따릅니다.</p>
+
+        <hr/>
+        <p style="font-size:.92rem;color:var(--muted)">
+          오탈자나 번역 제보는 언제든 환영합니다. 번역은 계속 업데이트됩니다.
+        </p>
+      </div>
+
+      <div class="hero__cta reveal" style="margin-top:44px">
+        <a class="btn btn--primary" href="curriculum.html">
+          커리큘럼 보기
+          <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="btn btn--ghost" href="chapters/preface.html">서문부터 읽기</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="shell">
+    <div class="footer__grid">
+      <div>
+        <img class="footer__mark" src="assets/img/alto-logo.png" alt="Alto Logic"/>
+        <p>스탠퍼드 <i>Introduction to Logic</i>을 바탕으로 한 한국어 논리학 강좌입니다.</p>
+      </div>
+      <div>
+        <h4>강좌</h4>
+        <ul>
+          <li><a href="curriculum.html">커리큘럼</a></li>
+          <li><a href="chapters/preface.html">서문부터 읽기</a></li>
+          <li><a href="about.html">강좌 소개 · 출처</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>원문</h4>
+        <ul>
+          <li><a href="http://intrologic.stanford.edu/" target="_blank" rel="noopener">Stanford Intro to Logic</a></li>
+          <li><a href="http://logic.stanford.edu/logica" target="_blank" rel="noopener">Logica 증명 도구</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__base">
+      <span>Alto Logic — <a href="index.html">AltoMind</a>가 만듭니다</span>
+      <span>강좌 원문 · Michael Genesereth, Eric Kao — Stanford University</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/alto.js"></script>
+</body>
+</html>

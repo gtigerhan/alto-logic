@@ -1,0 +1,999 @@
+{
+ "parse": [
+  {
+   "src": "P",
+   "key": "P",
+   "show": "P"
+  },
+  {
+   "src": "~P",
+   "key": "¬P",
+   "show": "¬P"
+  },
+  {
+   "src": "P & Q",
+   "key": "(P∧Q)",
+   "show": "P ∧ Q"
+  },
+  {
+   "src": "P | Q -> R",
+   "key": "((P∨Q)⇒R)",
+   "show": "P ∨ Q ⇒ R"
+  },
+  {
+   "src": "P -> Q -> R",
+   "key": "(P⇒(Q⇒R))",
+   "show": "P ⇒ Q ⇒ R"
+  },
+  {
+   "src": "(P -> Q) -> R",
+   "key": "((P⇒Q)⇒R)",
+   "show": "(P ⇒ Q) ⇒ R"
+  },
+  {
+   "src": "P & Q | R",
+   "key": "((P∧Q)∨R)",
+   "show": "P ∧ Q ∨ R"
+  },
+  {
+   "src": "P & (Q | R)",
+   "key": "(P∧(Q∨R))",
+   "show": "P ∧ (Q ∨ R)"
+  },
+  {
+   "src": "~~P",
+   "key": "¬¬P",
+   "show": "¬¬P"
+  },
+  {
+   "src": "~(P & Q)",
+   "key": "¬(P∧Q)",
+   "show": "¬(P ∧ Q)"
+  },
+  {
+   "src": "P <-> Q & R",
+   "key": "(P⇔(Q∧R))",
+   "show": "P ⇔ Q ∧ R"
+  },
+  {
+   "src": "P -> #",
+   "key": "(P⇒⊥)",
+   "show": "P ⇒ ⊥"
+  },
+  {
+   "src": "false",
+   "key": "⊥",
+   "show": "⊥"
+  },
+  {
+   "src": "P /\\ Q \\/ R",
+   "key": "((P∧Q)∨R)",
+   "show": "P ∧ Q ∨ R"
+  },
+  {
+   "src": "¬P ∨ Q ⇒ R ∧ S",
+   "key": "((¬P∨Q)⇒(R∧S))",
+   "show": "¬P ∨ Q ⇒ R ∧ S"
+  },
+  {
+   "src": "P <-> Q <-> R",
+   "key": "((P⇔Q)⇔R)",
+   "show": "P ⇔ Q ⇔ R"
+  },
+  {
+   "src": "~~~P",
+   "key": "¬¬¬P",
+   "show": "¬¬¬P"
+  },
+  {
+   "src": "(P)",
+   "key": "P",
+   "show": "P"
+  },
+  {
+   "src": "((P & Q))",
+   "key": "(P∧Q)",
+   "show": "P ∧ Q"
+  },
+  {
+   "src": "P|Q|R",
+   "key": "((P∨Q)∨R)",
+   "show": "P ∨ Q ∨ R"
+  }
+ ],
+ "parse_errors": [
+  "",
+  "P &",
+  "(P",
+  "P Q",
+  "&P",
+  "P @ Q",
+  "P ->",
+  ")"
+ ],
+ "scripts": [
+  {
+   "name": "conditional proof",
+   "goal": "Q -> P",
+   "premises": [
+    "P"
+   ],
+   "steps": [
+    {
+     "op": "assume",
+     "arg": "Q",
+     "ok": true
+    },
+    {
+     "op": "rule",
+     "rule": "R",
+     "concl": "P",
+     "cites": [
+      1
+     ],
+     "ok": true
+    },
+    {
+     "op": "close",
+     "ok": true,
+     "span": [
+      2,
+      3
+     ],
+     "discharged": "(Q⇒P)"
+    }
+   ],
+   "complete": true,
+   "lines": [
+    {
+     "id": 1,
+     "key": "P",
+     "rule": "Premise",
+     "depth": 0
+    },
+    {
+     "id": 2,
+     "key": "Q",
+     "rule": "Assumption",
+     "depth": 1
+    },
+    {
+     "id": 3,
+     "key": "P",
+     "rule": "R",
+     "depth": 1
+    },
+    {
+     "id": 4,
+     "key": "(Q⇒P)",
+     "rule": "⇒I",
+     "depth": 0
+    }
+   ]
+  },
+  {
+   "name": "degenerate subproof",
+   "goal": "P -> P",
+   "premises": [],
+   "steps": [
+    {
+     "op": "assume",
+     "arg": "P",
+     "ok": true
+    },
+    {
+     "op": "close",
+     "ok": true,
+     "span": [
+      1,
+      1
+     ],
+     "discharged": "(P⇒P)"
+    }
+   ],
+   "complete": true,
+   "lines": [
+    {
+     "id": 1,
+     "key": "P",
+     "rule": "Assumption",
+     "depth": 1
+    },
+    {
+     "id": 2,
+     "key": "(P⇒P)",
+     "rule": "⇒I",
+     "depth": 0
+    }
+   ]
+  },
+  {
+   "name": "nested conditional",
+   "goal": "P -> (Q -> P)",
+   "premises": [],
+   "steps": [
+    {
+     "op": "assume",
+     "arg": "P",
+     "ok": true
+    },
+    {
+     "op": "assume",
+     "arg": "Q",
+     "ok": true
+    },
+    {
+     "op": "rule",
+     "rule": "R",
+     "concl": "P",
+     "cites": [
+      1
+     ],
+     "ok": true
+    },
+    {
+     "op": "close",
+     "ok": true,
+     "span": [
+      2,
+      3
+     ],
+     "discharged": "(Q⇒P)"
+    },
+    {
+     "op": "close",
+     "ok": true,
+     "span": [
+      1,
+      4
+     ],
+     "discharged": "(P⇒(Q⇒P))"
+    }
+   ],
+   "complete": true,
+   "lines": [
+    {
+     "id": 1,
+     "key": "P",
+     "rule": "Assumption",
+     "depth": 1
+    },
+    {
+     "id": 2,
+     "key": "Q",
+     "rule": "Assumption",
+     "depth": 2
+    },
+    {
+     "id": 3,
+     "key": "P",
+     "rule": "R",
+     "depth": 2
+    },
+    {
+     "id": 4,
+     "key": "(Q⇒P)",
+     "rule": "⇒I",
+     "depth": 1
+    },
+    {
+     "id": 5,
+     "key": "(P⇒(Q⇒P))",
+     "rule": "⇒I",
+     "depth": 0
+    }
+   ]
+  },
+  {
+   "name": "modus ponens chain",
+   "goal": "R",
+   "premises": [
+    "P",
+    "P->Q",
+    "Q->R"
+   ],
+   "steps": [
+    {
+     "op": "rule",
+     "rule": "⇒E",
+     "concl": "Q",
+     "cites": [
+      2,
+      1
+     ],
+     "ok": true
+    },
+    {
+     "op": "rule",
+     "rule": "⇒E",
+     "concl": "R",
+     "cites": [
+      3,
+      4
+     ],
+     "ok": true
+    }
+   ],
+   "complete": true,
+   "lines": [
+    {
+     "id": 1,
+     "key": "P",
+     "rule": "Premise",
+     "depth": 0
+    },
+    {
+     "id": 2,
+     "key": "(P⇒Q)",
+     "rule": "Premise",
+     "depth": 0
+    },
+    {
+     "id": 3,
+     "key": "(Q⇒R)",
+     "rule": "Premise",
+     "depth": 0
+    },
+    {
+     "id": 4,
+     "key": "Q",
+     "rule": "⇒E",
+     "depth": 0
+    },
+    {
+     "id": 5,
+     "key": "R",
+     "rule": "⇒E",
+     "depth": 0
+    }
+   ]
+  },
+  {
+   "name": "negation introduction",
+   "goal": "~P",
+   "premises": [
+    "P->Q",
+    "~Q"
+   ],
+   "steps": [
+    {
+     "op": "assume",
+     "arg": "P",
+     "ok": true
+    },
+    {
+     "op": "rule",
+     "rule": "R",
+     "concl": "~Q",
+     "cites": [
+      2
+     ],
+     "ok": true
+    },
+    {
+     "op": "close",
+     "ok": true,
+     "span": [
+      3,
+      4
+     ],
+     "discharged": "(P⇒¬Q)"
+    },
+    {
+     "op": "rule",
+     "rule": "¬I",
+     "concl": "~P",
+     "cites": [
+      1,
+      5
+     ],
+     "ok": true
+    }
+   ],
+   "complete": true,
+   "lines": [
+    {
+     "id": 1,
+     "key": "(P⇒Q)",
+     "rule": "Premise",
+     "depth": 0
+    },
+    {
+     "id": 2,
+     "key": "¬Q",
+     "rule": "Premise",
+     "depth": 0
+    },
+    {
+     "id": 3,
+     "key": "P",
+     "rule": "Assumption",
+     "depth": 1
+    },
+    {
+     "id": 4,
+     "key": "¬Q",
+     "rule": "R",
+     "depth": 1
+    },
+    {
+     "id": 5,
+     "key": "(P⇒¬Q)",
+     "rule": "⇒I",
+     "depth": 0
+    },
+    {
+     "id": 6,
+     "key": "¬P",
+     "rule": "¬I",
+     "depth": 0
+    }
+   ]
+  },
+  {
+   "name": "excluded middle",
+   "goal": "P | ~P",
+   "premises": [],
+   "steps": [
+    {
+     "op": "assume",
+     "arg": "~(P | ~P)",
+     "ok": true
+    },
+    {
+     "op": "assume",
+     "arg": "P",
+     "ok": true
+    },
+    {
+     "op": "rule",
+     "rule": "∨I",
+     "concl": "P | ~P",
+     "cites": [
+      2
+     ],
+     "ok": true
+    },
+    {
+     "op": "close",
+     "ok": true,
+     "span": [
+      2,
+      3
+     ],
+     "discharged": "(P⇒(P∨¬P))"
+    },
+    {
+     "op": "assume",
+     "arg": "P",
+     "ok": true
+    },
+    {
+     "op": "rule",
+     "rule": "R",
+     "concl": "~(P | ~P)",
+     "cites": [
+      1
+     ],
+     "ok": true
+    },
+    {
+     "op": "close",
+     "ok": true,
+     "span": [
+      5,
+      6
+     ],
+     "discharged": "(P⇒¬(P∨¬P))"
+    },
+    {
+     "op": "rule",
+     "rule": "¬I",
+     "concl": "~P",
+     "cites": [
+      4,
+      7
+     ],
+     "ok": true
+    },
+    {
+     "op": "rule",
+     "rule": "∨I",
+     "concl": "P | ~P",
+     "cites": [
+      8
+     ],
+     "ok": true
+    },
+    {
+     "op": "close",
+     "ok": true,
+     "span": [
+      1,
+      9
+     ],
+     "discharged": "(¬(P∨¬P)⇒(P∨¬P))"
+    },
+    {
+     "op": "assume",
+     "arg": "~(P | ~P)",
+     "ok": true
+    },
+    {
+     "op": "close",
+     "ok": true,
+     "span": [
+      11,
+      11
+     ],
+     "discharged": "(¬(P∨¬P)⇒¬(P∨¬P))"
+    },
+    {
+     "op": "rule",
+     "rule": "¬I",
+     "concl": "~(~(P | ~P))",
+     "cites": [
+      10,
+      12
+     ],
+     "ok": true
+    },
+    {
+     "op": "rule",
+     "rule": "¬E",
+     "concl": "P | ~P",
+     "cites": [
+      13
+     ],
+     "ok": true
+    }
+   ],
+   "complete": true,
+   "lines": [
+    {
+     "id": 1,
+     "key": "¬(P∨¬P)",
+     "rule": "Assumption",
+     "depth": 1
+    },
+    {
+     "id": 2,
+     "key": "P",
+     "rule": "Assumption",
+     "depth": 2
+    },
+    {
+     "id": 3,
+     "key": "(P∨¬P)",
+     "rule": "∨I",
+     "depth": 2
+    },
+    {
+     "id": 4,
+     "key": "(P⇒(P∨¬P))",
+     "rule": "⇒I",
+     "depth": 1
+    },
+    {
+     "id": 5,
+     "key": "P",
+     "rule": "Assumption",
+     "depth": 2
+    },
+    {
+     "id": 6,
+     "key": "¬(P∨¬P)",
+     "rule": "R",
+     "depth": 2
+    },
+    {
+     "id": 7,
+     "key": "(P⇒¬(P∨¬P))",
+     "rule": "⇒I",
+     "depth": 1
+    },
+    {
+     "id": 8,
+     "key": "¬P",
+     "rule": "¬I",
+     "depth": 1
+    },
+    {
+     "id": 9,
+     "key": "(P∨¬P)",
+     "rule": "∨I",
+     "depth": 1
+    },
+    {
+     "id": 10,
+     "key": "(¬(P∨¬P)⇒(P∨¬P))",
+     "rule": "⇒I",
+     "depth": 0
+    },
+    {
+     "id": 11,
+     "key": "¬(P∨¬P)",
+     "rule": "Assumption",
+     "depth": 1
+    },
+    {
+     "id": 12,
+     "key": "(¬(P∨¬P)⇒¬(P∨¬P))",
+     "rule": "⇒I",
+     "depth": 0
+    },
+    {
+     "id": 13,
+     "key": "¬¬(P∨¬P)",
+     "rule": "¬I",
+     "depth": 0
+    },
+    {
+     "id": 14,
+     "key": "(P∨¬P)",
+     "rule": "¬E",
+     "depth": 0
+    }
+   ]
+  },
+  {
+   "name": "or elimination",
+   "goal": "R",
+   "premises": [
+    "P|Q",
+    "P->R",
+    "Q->R"
+   ],
+   "steps": [
+    {
+     "op": "rule",
+     "rule": "∨E",
+     "concl": "R",
+     "cites": [
+      1,
+      2,
+      3
+     ],
+     "ok": true
+    }
+   ],
+   "complete": true,
+   "lines": [
+    {
+     "id": 1,
+     "key": "(P∨Q)",
+     "rule": "Premise",
+     "depth": 0
+    },
+    {
+     "id": 2,
+     "key": "(P⇒R)",
+     "rule": "Premise",
+     "depth": 0
+    },
+    {
+     "id": 3,
+     "key": "(Q⇒R)",
+     "rule": "Premise",
+     "depth": 0
+    },
+    {
+     "id": 4,
+     "key": "R",
+     "rule": "∨E",
+     "depth": 0
+    }
+   ]
+  },
+  {
+   "name": "or elimination via subproofs",
+   "goal": "R",
+   "premises": [
+    "P|Q"
+   ],
+   "steps": [
+    {
+     "op": "assume",
+     "arg": "P",
+     "ok": true
+    },
+    {
+     "op": "rule",
+     "rule": "∨I",
+     "concl": "R | P",
+     "cites": [
+      2
+     ],
+     "ok": true
+    },
+    {
+     "op": "close",
+     "ok": true,
+     "span": [
+      2,
+      3
+     ],
+     "discharged": "(P⇒(R∨P))"
+    },
+    {
+     "op": "assume",
+     "arg": "Q",
+     "ok": true
+    },
+    {
+     "op": "close",
+     "ok": true,
+     "span": [
+      5,
+      5
+     ],
+     "discharged": "(Q⇒Q)"
+    },
+    {
+     "op": "rule",
+     "ok": false,
+     "error": "Line 3 is not in scope here",
+     "rule": "∨E",
+     "concl": "R",
+     "cites": [
+      1,
+      3,
+      5
+     ]
+    }
+   ],
+   "complete": false,
+   "lines": [
+    {
+     "id": 1,
+     "key": "(P∨Q)",
+     "rule": "Premise",
+     "depth": 0
+    },
+    {
+     "id": 2,
+     "key": "P",
+     "rule": "Assumption",
+     "depth": 1
+    },
+    {
+     "id": 3,
+     "key": "(R∨P)",
+     "rule": "∨I",
+     "depth": 1
+    },
+    {
+     "id": 4,
+     "key": "(P⇒(R∨P))",
+     "rule": "⇒I",
+     "depth": 0
+    },
+    {
+     "id": 5,
+     "key": "Q",
+     "rule": "Assumption",
+     "depth": 1
+    },
+    {
+     "id": 6,
+     "key": "(Q⇒Q)",
+     "rule": "⇒I",
+     "depth": 0
+    }
+   ]
+  },
+  {
+   "name": "biconditional",
+   "goal": "P <-> Q",
+   "premises": [
+    "P->Q",
+    "Q->P"
+   ],
+   "steps": [
+    {
+     "op": "rule",
+     "rule": "⇔I",
+     "concl": "P <-> Q",
+     "cites": [
+      1,
+      2
+     ],
+     "ok": true
+    }
+   ],
+   "complete": true,
+   "lines": [
+    {
+     "id": 1,
+     "key": "(P⇒Q)",
+     "rule": "Premise",
+     "depth": 0
+    },
+    {
+     "id": 2,
+     "key": "(Q⇒P)",
+     "rule": "Premise",
+     "depth": 0
+    },
+    {
+     "id": 3,
+     "key": "(P⇔Q)",
+     "rule": "⇔I",
+     "depth": 0
+    }
+   ]
+  },
+  {
+   "name": "scope violation",
+   "goal": "P -> P",
+   "premises": [],
+   "steps": [
+    {
+     "op": "assume",
+     "arg": "P",
+     "ok": true
+    },
+    {
+     "op": "rule",
+     "rule": "R",
+     "concl": "P",
+     "cites": [
+      1
+     ],
+     "ok": true
+    },
+    {
+     "op": "close",
+     "ok": true,
+     "span": [
+      1,
+      2
+     ],
+     "discharged": "(P⇒P)"
+    },
+    {
+     "op": "rule",
+     "ok": false,
+     "error": "Line 1 is not in scope here",
+     "rule": "R",
+     "concl": "P",
+     "cites": [
+      1
+     ]
+    }
+   ],
+   "complete": true,
+   "lines": [
+    {
+     "id": 1,
+     "key": "P",
+     "rule": "Assumption",
+     "depth": 1
+    },
+    {
+     "id": 2,
+     "key": "P",
+     "rule": "R",
+     "depth": 1
+    },
+    {
+     "id": 3,
+     "key": "(P⇒P)",
+     "rule": "⇒I",
+     "depth": 0
+    }
+   ]
+  },
+  {
+   "name": "wrong conclusions",
+   "goal": "R",
+   "premises": [
+    "P",
+    "P->Q"
+   ],
+   "steps": [
+    {
+     "op": "rule",
+     "ok": false,
+     "error": "⇒E gives Q",
+     "rule": "⇒E",
+     "concl": "R",
+     "cites": [
+      2,
+      1
+     ]
+    },
+    {
+     "op": "rule",
+     "ok": false,
+     "error": "⇒E needs an implication as its first citation, got P",
+     "rule": "⇒E",
+     "concl": "Q",
+     "cites": [
+      1,
+      2
+     ]
+    },
+    {
+     "op": "rule",
+     "ok": false,
+     "error": "∧E needs a conjunction, got P",
+     "rule": "∧E",
+     "concl": "P",
+     "cites": [
+      1
+     ]
+    },
+    {
+     "op": "rule",
+     "ok": false,
+     "error": "∧I takes 2 citation(s), got 1",
+     "rule": "∧I",
+     "concl": "P & Q",
+     "cites": [
+      1
+     ]
+    },
+    {
+     "op": "rule",
+     "ok": false,
+     "error": "¬E needs a double negation, got P",
+     "rule": "¬E",
+     "concl": "P",
+     "cites": [
+      1
+     ]
+    },
+    {
+     "op": "rule",
+     "ok": false,
+     "error": "⊥I needs A then ¬A; got P then P ⇒ Q",
+     "rule": "⊥I",
+     "concl": "#",
+     "cites": [
+      1,
+      2
+     ]
+    },
+    {
+     "op": "rule",
+     "ok": false,
+     "error": "¬I needs two implications, φ⇒ψ and φ⇒¬ψ",
+     "rule": "¬I",
+     "concl": "~P",
+     "cites": [
+      1,
+      2
+     ]
+    },
+    {
+     "op": "rule",
+     "ok": false,
+     "error": "∨E needs a disjunction, got P",
+     "rule": "∨E",
+     "concl": "R",
+     "cites": [
+      1,
+      2,
+      2
+     ]
+    }
+   ],
+   "complete": false,
+   "lines": [
+    {
+     "id": 1,
+     "key": "P",
+     "rule": "Premise",
+     "depth": 0
+    },
+    {
+     "id": 2,
+     "key": "(P⇒Q)",
+     "rule": "Premise",
+     "depth": 0
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>증명 연습 - Alto Logic</title>
+<meta name="description" content="피치 자연 연역 증명기."/>
+<link rel="icon" type="image/png" href="assets/img/alto-icon.png"/>
+<link rel="apple-touch-icon" href="assets/img/alto-icon-180.png"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"/>
+<link rel="stylesheet" href="assets/css/alto.css"/>
+<script>
+  (function () {
+    try {
+      var t = localStorage.getItem('alto-theme') || 'system';
+      if (t === 'system') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', t);
+      document.documentElement.classList.add('js');
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body class="site-course">
+
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+<button class="menu-btn" type="button" data-menu-toggle aria-controls="site-menu" aria-expanded="false" aria-label="메뉴 열기">
+  <svg class="i-open" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  <svg class="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+</button>
+<div class="menu-scrim" data-menu-scrim hidden></div>
+<nav class="menu-panel" id="site-menu" aria-label="강좌 메뉴" hidden>
+  <a class="menu-panel__brand" href="curriculum.html">
+    <img src="assets/img/alto-logo.png" alt="Alto"/>
+    <span class="is-course">Logic</span>
+  </a>
+  <a class="menu-panel__link" href="curriculum.html">커리큘럼</a>
+  <a class="menu-panel__link" href="chapters/preface.html">학습하기</a>
+  <a class="menu-panel__link" href="prove.html" aria-current="page">증명 연습</a>
+  <a class="menu-panel__link" href="about.html">강좌 소개</a>
+  <a class="menu-panel__link" href="settings.html">프로필 &amp; 설정</a>
+  <div class="menu-panel__foot">
+    <a class="menu-cross" href="index.html">
+      <svg viewBox="0 0 24 24"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+      AltoMind
+    </a>
+  </div>
+</nav>
+
+<main id="main" class="pv">
+
+  <header class="pv__bar">
+    <span class="pv__label">목표</span>
+    <span class="pv__goal" data-pv-goal>—</span>
+    <span class="pv__status" data-pv-status></span>
+  </header>
+
+  <section class="pv__screen" data-pv-screen tabindex="0" aria-label="증명">
+    <ol class="pv__lines" data-pv-lines></ol>
+  </section>
+
+  <footer class="pv__console">
+    <div class="pv__out" data-pv-out></div>
+    <form class="pv__prompt" data-pv-form autocomplete="off">
+      <span class="pv__caret">›</span>
+      <input class="pv__input" data-pv-input type="text" spellcheck="false"
+             autocapitalize="off" autocorrect="off" aria-label="명령"
+             placeholder="ie 1 2      ( ? 도움말 )"/>
+    </form>
+  </footer>
+
+</main>
+
+<script src="assets/js/alto.js"></script>
+<script src="assets/js/fitch.js"></script>
+<script src="assets/js/prove.js"></script>
+</body>
+</html>

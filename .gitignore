@@ -1,0 +1,16 @@
+# Club paperwork: contains members' 학번, names and 생활기록부 특기사항.
+연구회-제출자료/
+
+# Korean translation of copyrighted source material, kept off the repository.
+_local/
+
+# Editor and tooling state
+.claude/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+
+# Figures scraped from the original Stanford pages. Unused by our pages and
+# copyright of the original authors, so they stay out of the repository.
+assets/img/src/
